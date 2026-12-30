@@ -1,0 +1,47 @@
+name: "EU CRA CycloneDX SBOM & CISA KEV Guard"
+description: "Generate EU Cyber Resilience Act (CRA) CycloneDX 1.5 SBOMs, security.txt, and detect Article 14 24h CISA KEV active exploits."
+author: "CRAPilot"
+
+branding:
+  icon: "shield"
+  color: "blue"
+
+inputs:
+  path:
+    description: "Target repository directory to scan for package manifests (npm, Cargo, Python, Go)"
+    required: false
+    default: "."
+  export-dir:
+    description: "Output directory for CycloneDX 1.5 sbom.cdx.json, security.txt, and CRA summary"
+    required: false
+    default: "./cra-compliance-artifacts"
+  fail-on-kev:
+    description: "Fail the CI workflow (exit code 1) if an actively exploited CISA KEV vulnerability (EU CRA Art. 14 24h trigger) is detected"
+    required: false
+    default: "true"
+  security-email:
+    description: "Security disclosure contact email for generated RFC 9116 /.well-known/security.txt"
+    required: false
+    default: "security@example.eu"
+  crapilot-api-key:
+    description: "Optional CRAPilot API Key (cra_live_...) to sync release SBOMs to the 10-year immutable cloud vault at https://crapilot.dpdns.org"
+    required: false
+    default: ""
+  crapilot-url:
+    description: "CRAPilot cloud endpoint URL"
+    required: false
+    default: "https://crapilot.dpdns.org"
+
+outputs:
+  sbom-path:
+    description: "Path to the generated CycloneDX 1.5 JSON SBOM file"
+  components-count:
+    description: "Total number of software components tracked in the SBOM"
+  total-advisories:
+    description: "Total number of routine + active advisories found via OSV.dev"
+  active-kev-count:
+    description: "Number of actively exploited CISA KEV vulnerabilities triggering EU CRA Article 14"
+
+runs:
+  using: "node20"
+  main: "dist/index.mjs"
